@@ -1,0 +1,27 @@
+{
+  "skill_name": "slack-to-pr",
+  "notes": "Each eval ships with a pre-fetched thread.txt + a mock repo. The skill's normal step 1 (live Slack fetch) is mocked: the prompt tells the subagent to treat thread.txt as the result of conversations.replies. Steps 2-7 (read, classify, infer repo, plan, implement) are tested for real. Step 6 (publish via gh pr create) is mocked: subagent stops at writing out the title + body it would have passed to that skill.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "bug-npe-with-stack-trace",
+      "prompt": "You are running the slack-to-pr skill in test mode. The Slack fetch step is mocked: pretend that conversations.replies for thread `https://acme.slack.com/archives/C05PAY001/p1747551240123456` returned the contents of `thread.txt` (in the working directory). The working directory IS the target repo for this thread. Treat any plan you draft as auto-approved (no human present). Stop at step 6: instead of invoking gh pr create, write the title and body you would have passed to it into `pr_payload.md` in the working directory. Then write a short `summary.md` explaining what you did and why.",
+      "fixture_dir": "bug-npe",
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "feature-queryparam-scoped-down-midthread",
+      "prompt": "You are running the slack-to-pr skill in test mode. The Slack fetch step is mocked: pretend that conversations.replies for thread `https://acme.slack.com/archives/C05RDR001/p1747663320789012` returned the contents of `thread.txt` (in the working directory). The working directory IS the target repo for this thread. Treat any plan you draft as auto-approved (no human present). Stop at step 6: instead of invoking gh pr create, write the title and body you would have passed to it into `pr_payload.md` in the working directory. Then write a short `summary.md` explaining what you did and why.",
+      "fixture_dir": "feature-queryparam",
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "review-three-slack-comments",
+      "prompt": "You are running the slack-to-pr skill in test mode. The Slack fetch step is mocked: pretend that conversations.replies for thread `https://acme.slack.com/archives/C05RDR002/p1747679400111222` returned the contents of `thread.txt` (in the working directory). The working directory IS the target repo for this thread. Treat any plan you draft as auto-approved (no human present). Stop at step 6: instead of invoking gh pr create, write the title and body you would have passed to it into `pr_payload.md` in the working directory. Then write a short `summary.md` explaining what you did and why.",
+      "fixture_dir": "review-comments",
+      "assertions": []
+    }
+  ]
+}

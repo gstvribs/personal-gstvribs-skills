@@ -1,7 +1,7 @@
 {
   "name": "gstvribs-tools",
-  "version": "1.1.0",
-  "description": "Weekly updates to Confluence, humanizer voice rewriting, planning grills, session handoff, Slack API access, and productivity tools",
+  "version": "1.2.0",
+  "description": "Weekly updates, Confluence and Jira automation, Slack-to-PR, humanizer voice rewriting, planning grills, session handoff, and Slack API access",
   "author": {
     "name": "Gustavo Miranda"
   },
@@ -9,6 +9,8 @@
   "keywords": [
     "weekly-update",
     "confluence",
+    "jira",
+    "slack-to-pr",
     "grill-me",
     "grill-with-docs",
     "caveman",

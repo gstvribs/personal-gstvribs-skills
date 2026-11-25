@@ -1,0 +1,22 @@
+[Maria Chen at 2026-05-18 09:14]: hey team, getting NPEs in payment-gateway prod since the morning push. stack trace:
+
+```
+panic: runtime error: invalid memory address or nil pointer dereference
+goroutine 47 [running]:
+example.com/services/payment-gateway/handler.(*RetryHandler).Process(0x0, 0xc000123450)
+        /src/example.com/services/payment-gateway/handler/retry.go:42 +0x1c
+example.com/services/payment-gateway/handler.processPayment(...)
+        /src/example.com/services/payment-gateway/handler/payment.go:88
+```
+
+repro: any payment where user_id is empty string. seeing ~30 hits/min.
+
+[Devon Park at 2026-05-18 09:18]: confirmed, looks like RetryHandler.Process doesn't nil-check the user. line 42 is `user.PreferredRegion`. if userLookup returns nil for empty user_id, kaboom.
+
+[Maria Chen at 2026-05-18 09:21]: should we just guard the nil and return ErrInvalidUser? don't want to add retry logic for invalid input
+
+[Devon Park at 2026-05-18 09:23]: yeah +1, return ErrInvalidUser early, don't retry. also please add a test for the empty user_id case — that's how this slipped through
+
+[Maria Chen at 2026-05-18 09:24]: 👍 thanks, can you take this? page is going off
+
+[Devon Park at 2026-05-18 09:25]: on it

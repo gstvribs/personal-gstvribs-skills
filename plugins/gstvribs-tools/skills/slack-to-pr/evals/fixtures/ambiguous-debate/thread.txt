@@ -1,0 +1,25 @@
+[Devon Park at 2026-05-20 10:11]: yo so I've been staring at the customer-offers cache p99 and it's getting bad. like 240ms p99 on cache lookups when offers data is hot. we should probably do something
+
+[Maria Chen at 2026-05-20 10:14]: 240ms?? on a cache lookup? what's it actually doing under the hood
+
+[Devon Park at 2026-05-20 10:15]: standard `sync.RWMutex` over a `map[string]entry`. the entries themselves are small but we get a lot of contention on the write side when many customers' entries expire around the same time
+
+[Tom Lee at 2026-05-20 10:22]: a few options:
+1. shard the map (16 or 32 shards) so writes contend less
+2. switch to ristretto or similar — comes with TTL, sharding, admission policy
+3. just stop caching and rely on the upstream caches (offers service has its own LRU)
+4. don't change the cache, fix the thundering-herd at expiry with a singleflight
+
+[Maria Chen at 2026-05-20 10:24]: ristretto is overkill for our hot set size right? we're like 50k entries on a good day
+
+[Devon Park at 2026-05-20 10:25]: yeah agree ristretto is too heavy. between sharding and singleflight... not obvious which one fixes more of the p99
+
+[Tom Lee at 2026-05-20 10:31]: also worth asking whether we even need the cache. the upstream LRU would handle most of it.
+
+[Maria Chen at 2026-05-20 10:33]: we benchmarked removing the cache last quarter, callee_availability dropped, can dig up the numbers
+
+[Devon Park at 2026-05-20 10:34]: ok so removing isn't on the table. so it's sharding vs singleflight, or both
+
+[Devon Park at 2026-05-20 10:36]: lemme think about this more, maybe write a small benchmark to compare. will follow up tomorrow
+
+[Maria Chen at 2026-05-20 10:38]: 👍 lmk what you find

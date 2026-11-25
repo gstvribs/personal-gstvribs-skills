@@ -1,0 +1,9 @@
+[Alex Romano at 2026-05-19 16:30]: hey Maria — looking at your PR https://github.com/acme/platform/pull/87234 (customer-offers cache layer). few things I'd want before stamping, lemme drop them here instead of github since github is being slow today:
+
+1. `cacheKey` in offers_cache.go is named really generically — could you rename to `customerOffersCacheKey` so a future reader doesn't think it's shared with another cache?
+
+2. that `if found { return cached } else { ... fetch ... }` block in GetOffers is getting long. pls extract the fetch+populate branch into a small helper `loadAndCache` or similar — easier to read and easier to mock later
+
+3. add a doc comment on `Invalidate` saying it's only safe to call from the consumer goroutine — not threadsafe with concurrent `Get` callers. learned that the hard way in payment-gateway last quarter
+
+[Maria Chen at 2026-05-19 16:32]: got it, all three make sense. will push an update

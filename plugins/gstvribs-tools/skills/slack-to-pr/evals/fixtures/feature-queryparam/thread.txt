@@ -1,0 +1,13 @@
+[Priya Shah at 2026-05-19 14:02]: hey #customer-eng — can we add a `?promo_eligible_only=true` query param on `/v1/customers/offers` so the growth dashboard can pull just promo-eligible customers? blocking us for the Q2 readout
+
+[Sam Okafor at 2026-05-19 14:05]: what should it do semantically — filter the response, or also change which underlying service we call? right now offers comes from two upstreams depending on customer tier
+
+[Priya Shah at 2026-05-19 14:07]: simplest thing — just filter the final list. don't need to change upstreams
+
+[Tom Lee (TL, customers-platform) at 2026-05-19 14:21]: hmm let's actually not do the filtering in this PR. our offers logic is being rewritten next sprint and any filter we add now will get ripped out
+
+[Tom Lee (TL, customers-platform) at 2026-05-19 14:22]: BUT we can plumb the query param through the handler so it's wired up — just parse it into the request struct and pass it down. the filter logic itself will land in the rewrite. Priya that unblock your dashboard work?
+
+[Priya Shah at 2026-05-19 14:24]: yeah if it's accepted at the API level i can hardcode the value in the dashboard query and we'll get real filtering when the rewrite lands. wfm
+
+[Tom Lee at 2026-05-19 14:25]: cool. so scope: parse promo_eligible_only from query, add to OffersRequest, pass to service layer. no filtering logic. small PR.
