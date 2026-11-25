@@ -3,16 +3,18 @@
   "owner": {
     "name": "Gustavo Miranda"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Personal Claude Code plugin marketplace for Gustavo Miranda",
   "plugins": [
     {
       "name": "gstvribs-tools",
-      "version": "1.0.0",
-      "description": "Humanizer voice rewriting, planning grills, session handoff, Slack API access, and productivity tools",
+      "version": "1.1.0",
+      "description": "Weekly updates to Confluence, humanizer voice rewriting, planning grills, session handoff, Slack API access, and productivity tools",
       "source": "./plugins/gstvribs-tools",
       "category": "productivity",
       "tags": [
+        "weekly-update",
+        "confluence",
         "grill-me",
         "caveman",
         "planning",

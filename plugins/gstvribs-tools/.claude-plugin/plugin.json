@@ -1,12 +1,14 @@
 {
   "name": "gstvribs-tools",
-  "version": "1.0.0",
-  "description": "Humanizer voice rewriting, planning grills, session handoff, Slack API access, and productivity tools",
+  "version": "1.1.0",
+  "description": "Weekly updates to Confluence, humanizer voice rewriting, planning grills, session handoff, Slack API access, and productivity tools",
   "author": {
     "name": "Gustavo Miranda"
   },
   "repository": "https://github.com/gstvribs/personal-gstvribs-skills",
   "keywords": [
+    "weekly-update",
+    "confluence",
     "grill-me",
     "grill-with-docs",
     "caveman",

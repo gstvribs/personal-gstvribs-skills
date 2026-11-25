@@ -16,12 +16,13 @@ Personal Claude Code plugin marketplace for Gustavo Miranda.
 
 ### gstvribs-tools
 
-Writing, planning, and productivity skills.
+Weekly updates, writing, planning, and productivity skills.
 
 #### Skills
 
 | Skill | Description | Invoke |
 |-------|-------------|--------|
+| **weekly-update** | Gathers GitHub PRs, Slack messages, Google docs/slides, and calendar events, deduplicates against the page, and publishes a formatted weekly update to a Confluence page. Configured with `CONFLUENCE_*` and `WEEKLY_UPDATE_*` env vars. | `/gstvribs-tools:weekly-update [--dry-run]` |
 | **humanizer** | Rewrite AI-sounding text so it reads like Gustavo wrote it, without changing what it says. Ships a `VOICE.md` profile measured from his own prompts (lowercase openers, no em dashes, ` - ` as connector, no "let's"), a four-register map (chat / PR / doc / review comment), and the full 25-pattern catalog. | "humanize this" |
 | **grill-me** | Interview the user relentlessly about a plan or design until a shared understanding is reached | "grill me" |
 | **grill-with-docs** | Grill the user against the project's `CONTEXT.md` glossary and ADRs, updating docs inline as decisions crystallise | "grill me with docs" |
@@ -42,6 +43,9 @@ plugins/
     .claude-plugin/
       plugin.json               # Plugin metadata
     skills/
+      weekly-update/
+        SKILL.md
+        scripts/                # Confluence fetch/publish (stdlib only)
       humanizer/
         SKILL.md
         VOICE.md                # Measured voice profile
