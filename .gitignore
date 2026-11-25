@@ -1,0 +1,10 @@
+# Skill-creator eval workspaces (generated each run, large and noisy)
+plugins/*/skills/*-workspace/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local Claude settings
+.claude/settings.local.json

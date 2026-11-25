@@ -1,1 +1,55 @@
 # personal-gstvribs-skills
+
+Personal Claude Code plugin marketplace for Gustavo Miranda.
+
+## Installation
+
+```bash
+# Add as a marketplace
+/plugin marketplace add gstvribs/personal-gstvribs-skills
+
+# Install the plugin
+/plugin install gstvribs-tools@personal-gstvribs-skills
+```
+
+## Plugins
+
+### gstvribs-tools
+
+Writing, planning, and productivity skills.
+
+#### Skills
+
+| Skill | Description | Invoke |
+|-------|-------------|--------|
+| **humanizer** | Rewrite AI-sounding text so it reads like Gustavo wrote it, without changing what it says. Ships a `VOICE.md` profile measured from his own prompts (lowercase openers, no em dashes, ` - ` as connector, no "let's"), a four-register map (chat / PR / doc / review comment), and the full 25-pattern catalog. | "humanize this" |
+| **grill-me** | Interview the user relentlessly about a plan or design until a shared understanding is reached | "grill me" |
+| **grill-with-docs** | Grill the user against the project's `CONTEXT.md` glossary and ADRs, updating docs inline as decisions crystallise | "grill me with docs" |
+| **caveman** | Ultra-compressed response mode that cuts token usage ~75% while preserving technical accuracy | "caveman mode" |
+| **handoff** | Create a concise "START HERE" brief for handing a session off to a new agent | "handoff" |
+| **use-slack-api** | Authenticate via Chrome DevTools and call any Slack API endpoint with curl - search, read, post, export conversations | `/gstvribs-tools:use-slack-api` |
+
+> `grill-me`, `grill-with-docs`, and `caveman` are vendored (MIT) from [mattpocock/skills](https://github.com/mattpocock/skills).
+> `humanizer` is adapted (MIT) from [blader/humanizer](https://github.com/blader/humanizer), with the voice profile derived locally.
+
+## Structure
+
+```
+.claude-plugin/
+  marketplace.json              # Marketplace registry
+plugins/
+  gstvribs-tools/
+    .claude-plugin/
+      plugin.json               # Plugin metadata
+    skills/
+      humanizer/
+        SKILL.md
+        VOICE.md                # Measured voice profile
+        references/patterns.md
+        scripts/profile_voice.py
+      grill-me/SKILL.md
+      grill-with-docs/
+      caveman/SKILL.md
+      productivity/handoff/SKILL.md
+      use-slack-api/SKILL.md
+```
